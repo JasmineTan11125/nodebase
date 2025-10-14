@@ -1,12 +1,16 @@
-import { Button } from "@/components/ui/button"
+
+import prisma from "@/lib/database"
 
 
-const Page = () => {
+const Page = async() => {
+
+  const users = await prisma.user.findMany()
+
   return (
    <div className="min-h-screen min-w-screen flex justify-center items-center">
-     <Button variant={'outline'}>
-      Click Me
-    </Button>
+
+      {JSON.stringify(users)}
+ 
    </div>
   )
 }
