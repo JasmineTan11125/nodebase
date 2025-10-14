@@ -1,17 +1,20 @@
 
-import prisma from "@/lib/database"
+import { getQueryClient,trpc } from "@/trpc/server";
+import { Client } from "./client";
+import { dehydrate,HydrationBoundary } from "@tanstack/react-query";
+
+const Page = async() =>{
+  const queryClient = getQueryClient();
+
+  void queryClient.prefetchQuery(trpc.getUsers.queryOptions());
 
 
-const Page = async() => {
-
-  const users = await prisma.user.findMany()
-
-  return (
-   <div className="min-h-screen min-w-screen flex justify-center items-center">
-
-      {JSON.stringify(users)}
- 
-   </div>
+  return(
+    <div className="min-h-screen min-w-screen flex items-center justify-center">
+      <HydrationBoundary state={dehydrate(queryClient)}>
+        <Client/>
+      </HydrationBoundary>
+    </div>
   )
 }
 
