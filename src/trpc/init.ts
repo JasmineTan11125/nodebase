@@ -22,7 +22,7 @@ const t = initTRPC.create({
 export const createTRPCRouter = t.router;
 export const createCallerFactory = t.createCallerFactory;
 export const baseProcedure = t.procedure;
-export const protectedProcdure = baseProcedure.use(async({
+export const protectedProcedure = baseProcedure.use(async({
   ctx, next
 })=>{
 
