@@ -19,6 +19,9 @@ const queryClient = useQueryClient();
     {
       onSuccess: () =>{
         toast.success("AI Job queued")
+    },
+    onError:() =>{
+      toast.error("Something went to wrong")
     }
     }
   ))
