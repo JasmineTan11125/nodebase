@@ -14,3 +14,5 @@ ERROR [portable_pty::win::psuedocon] CreateProcessW `"\"C:\\Program Files\\nodej
 WARN [mprocs::app] Ignore input event: FocusLost
 ERROR [portable_pty::win::psuedocon] CreateProcessW `"\"C:\\Program Files\\nodejs\\npm\" run inngest:dev\0"` in cwd `Some("C:\\Users\\Stark\\Documents\\Project\\NextJS+AI\\nodebase\0")` failed: %1 is not a valid Win32 application. (os error 193)
 ERROR [portable_pty::win::psuedocon] CreateProcessW `"\"C:\\Program Files\\nodejs\\npm\" run dev\0"` in cwd `Some("C:\\Users\\Stark\\Documents\\Project\\NextJS+AI\\nodebase\0")` failed: %1 is not a valid Win32 application. (os error 193)
+ERROR [portable_pty::win::psuedocon] CreateProcessW `"\"C:\\Program Files\\nodejs\\npm\" run inngest:dev\0"` in cwd `Some("C:\\Users\\Stark\\Documents\\Project\\NextJS+AI\\nodebase\0")` failed: %1 is not a valid Win32 application. (os error 193)
+ERROR [portable_pty::win::psuedocon] CreateProcessW `"\"C:\\Program Files\\nodejs\\npm\" run dev\0"` in cwd `Some("C:\\Users\\Stark\\Documents\\Project\\NextJS+AI\\nodebase\0")` failed: %1 is not a valid Win32 application. (os error 193)
