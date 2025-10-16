@@ -169,11 +169,11 @@ export function RegisterForm() {
                                         }) => (
                                             <FormItem>
                                                 <FormLabel>
-                                                    Password
+                                                    Confim Password
                                                 </FormLabel>
                                                 <FormControl>
                                                     <Input
-                                                        type="confirmPassword"
+                                                        type="Password"
                                                         placeholder="*******"
                                                         {...field}
                                                     />
