@@ -1,129 +1,36 @@
-// 'use client'
+"use client";
 
-// import React from "react";
-// import { useCreateWorkflow, useSuspenseWorkflows } from "../hooks/use-workflows";
-// import { EnitytSearch, EntityContainer, EntityHeader, EntityPagination } from "@/components/entity-views";
-// import { useUpgradeModel } from "../hooks/use-upgrade-modal";
-// import {useRouter} from 'next/navigation'
-// import { useWorkflowsParams } from "../hooks/use-workflows-params";
-// import { useEntitySearch } from "../hooks/use-entity-search";
-
-
-// export const WorkflowsSearch = () =>{
-
-//     const [params, setParams] = useWorkflowsParams();
-//     const {searchValue, onSearchChange} = useEntitySearch({
-//         params,
-//         setParams
-//     })
-
-//     return(
-//         <EnitytSearch 
-//         value={searchValue}
-//          onChange={onSearchChange} 
-//          placeholder="Search Workflows"/>
-//     )
-// }
-
-
-
-// export const WorkflowList = () => {
-//   const workflows = useSuspenseWorkflows();
-
-//   console.log("Workflows data:", workflows.data);
-
-//   return (
-//     <div className="flex justify-center items-center">
-//       <pre>{JSON.stringify(workflows.data, null, 2)}</pre>
-//     </div>
-//   );
-// };
-
-
-// export const WorkflowsHeader = ({ disabled }: { disabled?: boolean }) => {
-
-//     const createWorkflow = useCreateWorkflow();
-//     const router = useRouter()
-//     const { handleError, model } = useUpgradeModel()
-
-//     const handleCreate = () => {
-//         createWorkflow.mutate(undefined, {
-//             onSuccess:(data) =>{
-//                 router.push(`/workflows/${data.id}`)
-//             },
-
-
-//             onError: (error) => {
-
-//                 handleError(error)
-
-//                 console.error(error)
-//             }
-//         })
-//     }
-
-//     return (
-//         <>
-
-//             {model}
-//             <EntityHeader
-//                 title="Workflows"
-//                 description="Create and manage your workflows"
-//                 onNew={handleCreate}
-//                 newButtonLabel="New workflow"
-//                 disabled={disabled}
-//                 isCreating={createWorkflow.isPending}
-//             />
-
-//         </>
-//     );
-// }
-
-
-// export const WorkflowsPagination =() =>{
-//     const workflows = useSuspenseWorkflows();
-//     const [params,setParams] = useWorkflowsParams()
-
-
-//     return (
-//         <EntityPagination
-
-//         disabled={workflows.isFetched}
-//         totalPages={workflows.data.totalPages}
-//         page ={workflows.data.page}
-//         onPageChange={(page => setParams({...params, page}))}
-//         />
-//     )
-// }
-
-// export const WorkflowContainer = ({ children }: { children: React.ReactNode }) => {
-//     return (
-//         <EntityContainer
-//             header={<WorkflowsHeader />}
-//             search={<WorkflowsSearch/>}
-//             pagination={<WorkflowsPagination/>}
-//         >
-//             {children}
-//         </EntityContainer>
-//     );
-// }
-
-
-
-'use client'
-
-import React from "react";
-import { useCreateWorkflow, useSuspenseWorkflows } from "../hooks/use-workflows";
-import { EntitySearch, EntityContainer, EntityHeader, EntityPagination } from "@/components/entity-views";
+import { formatDistanceToNow} from "date-fns";
+import {
+  usearemoveWorkflow,
+  useCreateWorkflow,
+  useSuspenseWorkflows,
+} from "../hooks/use-workflows";
+import {
+  EntitySearch,
+  EntityContainer,
+  EntityHeader,
+  EntityPagination,
+  LoadingView,
+  ErrorView,
+  EmptyView,
+  EntityList,
+  EntityItem,
+} from "@/components/entity-views";
 import { useUpgradeModel } from "../hooks/use-upgrade-modal";
-import { useRouter } from 'next/navigation';
+import { useRouter } from "next/navigation";
 import { useWorkflowsParams } from "../hooks/use-workflows-params";
 import { useEntitySearch } from "../hooks/use-entity-search";
+import { Workflow } from "@/generated/prisma";
+import { WorkflowIcon } from "lucide-react";
 
 // ------------------- Workflows Search -------------------
 export const WorkflowsSearch = () => {
   const [params, setParams] = useWorkflowsParams();
-  const { searchValue, onSearchChange } = useEntitySearch({ params, setParams });
+  const { searchValue, onSearchChange } = useEntitySearch({
+    params,
+    setParams,
+  });
 
   return (
     <EntitySearch
@@ -139,9 +46,12 @@ export const WorkflowList = () => {
   const workflows = useSuspenseWorkflows();
 
   return (
-    <div className="flex justify-center items-center">
-      <pre>{JSON.stringify(workflows.data, null, 2)}</pre>
-    </div>
+    <EntityList
+      items={workflows.data.items}
+      getKey={(workflow) => workflow.id}
+      renderItem={(workflow) => <WorkflowItem data={workflow} />}
+      emptyView={<WorkflowsEmpty />}
+    />
   );
 };
 
@@ -182,19 +92,28 @@ export const WorkflowsHeader = ({ disabled }: { disabled?: boolean }) => {
 export const WorkflowsPagination = () => {
   const workflows = useSuspenseWorkflows();
   const [params, setParams] = useWorkflowsParams();
+  
 
   return (
     <EntityPagination
-      disabled={!workflows.isFetched}
-      totalPages={workflows.data?.totalPages || 1}
-      page={workflows.data?.page || 1}
-      onPageChange={(page) => setParams({ ...params, page })}
-    />
+  disabled={!workflows.isFetched}
+  totalPages={workflows.data?.totalPages || 1}
+  page={workflows.data?.page || 1}
+  onPageChange={(page) => setParams({ ...params, page })}
+/>
+
   );
 };
 
 // ------------------- Workflow Container -------------------
-export const WorkflowContainer = ({ children }: { children: React.ReactNode }) => {
+export const WorkflowContainer = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+
+
+  
   return (
     <EntityContainer
       header={<WorkflowsHeader />}
@@ -203,5 +122,72 @@ export const WorkflowContainer = ({ children }: { children: React.ReactNode }) =
     >
       {children}
     </EntityContainer>
+  );
+};
+
+export const WorkflowLoader = () => {
+  return <LoadingView message="Loading workflows....." />;
+};
+
+export const WorkflowsError = () => {
+  return <ErrorView message="Error Loading Workflows" />;
+};
+
+export const WorkflowsEmpty = () => {
+  const createWorkflow = useCreateWorkflow();
+  const { handleError, model } = useUpgradeModel();
+
+  const router = useRouter();
+
+  const handleCreate = () => {
+    createWorkflow.mutate(undefined, {
+      onError: (error) => {
+        handleError(error);
+      },
+      onSuccess: (data) => {
+        router.push(`/workflows/${data.id}`);
+      },
+    });
+  };
+
+  return (
+    <>
+      {model}
+      <EmptyView
+        onNew={handleCreate}
+        message="You haven't created any workflows   yet. Get started by creating Your fist workflow"
+      />
+    </>
+  );
+};
+
+export const WorkflowItem = ({ data }: { data: Workflow }) => {
+
+  const removeWorkflow= usearemoveWorkflow()
+
+  const handleRemove =() =>{
+    removeWorkflow.mutate({id: data.id})
+  }
+
+
+  return (
+    <EntityItem
+      href={`/workflows/${data.id}`}
+      title={data.name}
+      subtitle={<>
+      Updated {formatDistanceToNow(data.updatedAt,{
+        addSuffix:true
+      })} {" "}
+      &bull; Created {" "}
+      {formatDistanceToNow(data.createdAt,{ addSuffix: true})}
+      </>}
+      image={
+        <div className="size-8 flex items-center justify-center">
+          <WorkflowIcon className="size-5 text-muted-foreground" />
+        </div>
+      }
+      onRemove={handleRemove}
+      isRemoving={removeWorkflow.isPending}
+    />
   );
 };

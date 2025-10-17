@@ -40,3 +40,29 @@ export const useCreateWorkflow = () => {
     })
   );
 };
+
+
+/* 
+Hooks to remove a worfflow
+
+*/
+
+export const usearemoveWorkflow =() =>{
+  const trpc = useTRPC()
+  const querClient = useQueryClient()
+
+
+  return useMutation(
+    trpc.workflow.remove.mutationOptions({
+      onSuccess:(data) =>{
+        toast.success(`Workflow "${data.name}"removed`)
+        querClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
+        querClient.invalidateQueries(
+          trpc.workflow.getOne.queryFilter({id:data.id}),
+        )
+      }
+    })
+  )
+
+
+}
