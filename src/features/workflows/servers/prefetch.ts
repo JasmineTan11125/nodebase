@@ -13,3 +13,10 @@ Prefetch all workflows
 export const prefetchWorkflows = (params: Input) =>{
     return prefetch(trpc.workflow.getMany.queryOptions(params))
 }
+
+
+
+
+export const prefetchWorkflow = (id: string) =>{
+    return prefetch(trpc.workflow.getOne.queryOptions({ id }))
+}
