@@ -63,6 +63,64 @@ export const usearemoveWorkflow =() =>{
       }
     })
   )
-
-
 }
+
+/* 
+
+  hook to fetch a single workflow using suspense
+
+*/
+
+
+export const useSuspenseWorkflow =(id:string) =>{
+  const trpc = useTRPC();
+  return useSuspenseQuery(trpc.workflow.getOne.queryOptions({
+      id
+  }))
+}
+
+
+
+
+// export const useUpdateWorkflowName = () => {
+
+//   const querClient = useQueryClient();
+//   const trpc = useTRPC();
+
+//   return useMutation(
+//     trpc.workflow.updateName.mutationOptions({
+//       onSuccess: (data) => {
+//         toast.success(`workflow"${data.name}" Updated`);
+//         querClient.invalidateQueries(trpc.workflow.getMany.queryOptions({
+          
+//         }));
+//         querClient.invalidateQueries(trpc.workflow.getOne.queryOptions({
+//           id: data.id
+//         }));
+//       },
+//       onError: (error) => {
+        
+//         toast.error(`Failed to update workflows: ${error.message}`);
+//       },
+//     })
+//   );
+// };
+
+
+export const useUpdateWorkflowName = () => {
+  const queryClient = useQueryClient();
+  const trpc = useTRPC();
+
+  return useMutation(
+    trpc.workflow.updateName.mutationOptions({
+      onSuccess: (data) => {
+        toast.success(`Workflow "${data.name}" updated`);
+        queryClient.invalidateQueries(trpc.workflow.getMany._def);
+        queryClient.invalidateQueries(trpc.workflow.getOne.queryOptions({ id: data.id }));
+      },
+      onError: (error) => {
+        toast.error(`Failed to update workflow: ${error.message}`);
+      },
+    })
+  );
+};
