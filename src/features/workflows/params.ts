@@ -1,21 +1,16 @@
-import {parseAsInteger, parseAsString} from "nuqs/server"
-import {PAGINATION} from '@/config/constants'
+import { parseAsInteger, parseAsString } from "nuqs/server";
+import { PAGINATION } from "@/config/constants";
 
-
-export const workflowsParams ={
-    page: parseAsInteger
+export const workflowsParams = {
+  page: parseAsInteger
     .withDefault(PAGINATION.DEFULT_PAGE)
-    .withOptions({clearOnDefault: true}),
+    .withOptions({ clearOnDefault: true }),
 
-    pageSize: parseAsInteger
-    .withDefault(PAGINATION.DEFULT_PAGE)
-    .withOptions({clearOnDefault: true}),
+  pageSize: parseAsInteger
+    .withDefault(PAGINATION.DEFULT_PAGE_SIZE) // ✅ Corrected here
+    .withOptions({ clearOnDefault: true }),
 
-    search: parseAsString
+  search: parseAsString
     .withDefault("")
-    .withOptions({clearOnDefault: true})
-}
-
-
-
-
+    .withOptions({ clearOnDefault: true }),
+};

@@ -1,4 +1,5 @@
-import { WorkflowContainer, WorkflowList } from "@/features/workflows/components/workflows";
+import { ErrorView } from "@/components/entity-views";
+import { WorkflowContainer, WorkflowList, WorkflowLoader } from "@/features/workflows/components/workflows";
 import { workflowsParamsLoader } from "@/features/workflows/servers/params-loader";
 import { prefetchWorkflows } from "@/features/workflows/servers/prefetch";
 import { requireAuth } from "@/lib/auth.utils";
@@ -24,12 +25,10 @@ const Page = async( {searchParams}:Props)  =>{
     return(
        <WorkflowContainer>
          <HydrateClient>
-            <ErrorBoundary fallback={<p>
-                Error!
-                </p>}>
-                <Suspense   fallback={<p>
-                    Loading....
-                </p>}>
+            <ErrorBoundary fallback={<ErrorView/>}>
+                <Suspense   fallback={
+                    <WorkflowLoader/>
+                }>
                     <WorkflowList/>
                 </Suspense>
             </ErrorBoundary>
