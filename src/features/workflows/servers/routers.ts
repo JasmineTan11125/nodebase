@@ -1,4 +1,3 @@
-
 import { generateSlug } from "random-word-slugs";
 import prisma from "@/lib/database";
 import type { Node, Edge } from "@xyflow/react";
@@ -33,19 +32,100 @@ export const WorkflowsRouter = createTRPCRouter({
   remove: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(({ ctx, input }) => {
-      return prisma.workflow.deleteMany({
-        where: {
-          id: input.id,
-          userId: ctx.auth.user.id,
-        },
-      });
+      return prisma.workflow.delete({
+  where: {
+    id: input.id,
+    userId: ctx.auth.user.id,
+  },
+});
+
+    }),
+
+  // Update workflow name
+  update: protectedProcedure
+    .input(z.object({ id: z.string(),
+      nodes: z.array(
+        z.object({
+          id:z.string(),
+          type:z.string().nullish(),
+          position:z.object({
+            x:z.number(),
+            y:z.number()
+          }),
+          data: z.record(z.string(),z.any()).optional(),
+          
+        })
+      ),
+      edges:z.array(
+        z.object({
+          source: z.string(),
+          target:z.string(),
+          sourceHandle:z.string().nullish(),
+          targetHandle: z.string().nullish()
+
+        })
+      )
+    })
+  )
+    .mutation(async({ ctx, input }) => {
+      const {id, nodes,edges} = input;
+      const workflow = await prisma.workflow.findUnique({
+        where: {id,userId: ctx.auth.user.id}
+      })
+
+      //Transactionn to ensure consistency
+      return await prisma.$transaction(async (tx) =>{
+        //Delete existing nodes and connections (Casecade deletes connections)
+        await tx.node.deleteMany({
+          where:{
+            workflowId:id
+          }
+        })
+
+        await tx.node.createMany({
+          data: nodes.map((node) =>({
+            id:node.id,
+            workflowId:  id,
+            name: node.type || "unknown",
+            type: node.type as NodeType,
+            position: node.position,
+            data:node.data || {},
+          }))
+        });
+
+
+        //create connections
+        await tx.connection.createMany({
+          data: edges.map((edge) =>({
+              workflowId: id,
+              fromNodeId: edge.source,
+              toNodeId: edge.target,
+              fromOutput: edge.sourceHandle|| "main",
+              toInput: edge.targetHandle || "main"
+          })),
+
+        })
+
+        // update workflow's updateAt timestamp
+        return tx.workflow.update({
+           where:{id},
+           data:{ updatedAt: new Date()},
+           select:{
+            id:true,
+            name:true
+           }
+        })
+
+
+      })
+
     }),
 
   // Update workflow name
   updateName: protectedProcedure
     .input(z.object({ id: z.string(), name: z.string().min(1) }))
     .mutation(({ ctx, input }) => {
-      return prisma.workflow.updateMany({
+      return prisma.workflow.update({
         where: { id: input.id, userId: ctx.auth.user.id },
         data: { name: input.name },
       });

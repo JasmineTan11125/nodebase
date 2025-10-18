@@ -18,7 +18,7 @@ export const AddNodeButton = memo(() => {
 
             <Button
                 onClick={
-                    () => { }
+                    () => {}
                 }
                 variant={"outline"}
                 className="bg-background"

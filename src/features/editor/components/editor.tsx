@@ -20,6 +20,8 @@ import { ErrorView, LoadingView } from "@/components/entity-views"
 import { useSuspenseWorkflow } from "@/features/workflows/hooks/use-workflows"
 import { nodeCompoents } from '@/config/node-compoents';
 import { AddNodeButton } from './add-node-button';
+import { useSetAtom } from 'jotai';
+import { editorAtom } from '../store/atom';
 
 
 
@@ -35,6 +37,10 @@ export const EditorError = () => {
 
 export const Editor = ({ workflowId }: { workflowId: string }) => {
     const { data: workflow } = useSuspenseWorkflow(workflowId);
+
+
+
+    const setEditor = useSetAtom(editorAtom)
 
     const [nodes, setNodes] = useState<Node[]>(workflow.nodes);
     const [edges, setEdges] = useState<Edge[]>(workflow.edges);
@@ -65,7 +71,13 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
                 onEdgesChange={onEdgesChange}
                 onConnect={onConnect}
                 nodeTypes={nodeCompoents}
+                onInit={setEditor}
                 fitView
+                snapGrid={[10,10]}
+                snapToGrid
+                panOnScroll
+                panOnDrag ={false}
+                selectionOnDrag
             >
                 <Background />
                 <Controls />
