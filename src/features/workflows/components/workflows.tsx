@@ -2,7 +2,7 @@
 
 import { formatDistanceToNow} from "date-fns";
 import {
-  usearemoveWorkflow,
+  useRemoveWorkflow,
   useCreateWorkflow,
   useSuspenseWorkflows,
 } from "../hooks/use-workflows";

@@ -22,48 +22,40 @@ Hook to create a new Workflow
  */
 
 export const useCreateWorkflow = () => {
-
-  const querClient = useQueryClient();
+  const queryClient = useQueryClient();
   const trpc = useTRPC();
+  const [params] = useWorkflowsParams();
 
   return useMutation(
     trpc.workflow.create.mutationOptions({
       onSuccess: (data) => {
-        toast.success(`workflow"${data.name}" created`);
-        querClient.invalidateQueries(trpc.workflow.getMany.queryOptions({
-          
-        }));
+        toast.success(`Workflow "${data.name}" created`);
+        queryClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
       },
       onError: (error) => {
-        toast.error(`Failed to create workflows: ${error.message}`);
+        toast.error(`Failed to create workflow: ${error.message}`);
       },
     })
   );
 };
 
-
-/* 
-Hooks to remove a worfflow
-
-*/
-
-export const usearemoveWorkflow =() =>{
-  const trpc = useTRPC()
-  const querClient = useQueryClient()
-
+export const useRemoveWorkflow = () => {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
 
   return useMutation(
     trpc.workflow.remove.mutationOptions({
-      onSuccess:(data) =>{
-        toast.success(`Workflow "${data.name}"removed`)
-        querClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
-        querClient.invalidateQueries(
-          trpc.workflow.getOne.queryFilter({id:data.id}),
-        )
-      }
+      onSuccess: (data) => {
+        toast.success(`Workflow "${data.name}" removed`);
+        queryClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
+        queryClient.invalidateQueries(trpc.workflow.getOne.queryOptions({ id: data.id }));
+      },
+      onError: (error) => {
+        toast.error(`Failed to remove workflow: ${error.message}`);
+      },
     })
-  )
-}
+  );
+};
 
 /* 
 
@@ -79,34 +71,6 @@ export const useSuspenseWorkflow =(id:string) =>{
   }))
 }
 
-
-
-
-// export const useUpdateWorkflowName = () => {
-
-//   const querClient = useQueryClient();
-//   const trpc = useTRPC();
-
-//   return useMutation(
-//     trpc.workflow.updateName.mutationOptions({
-//       onSuccess: (data) => {
-//         toast.success(`workflow"${data.name}" Updated`);
-//         querClient.invalidateQueries(trpc.workflow.getMany.queryOptions({
-          
-//         }));
-//         querClient.invalidateQueries(trpc.workflow.getOne.queryOptions({
-//           id: data.id
-//         }));
-//       },
-//       onError: (error) => {
-        
-//         toast.error(`Failed to update workflows: ${error.message}`);
-//       },
-//     })
-//   );
-// };
-
-
 export const useUpdateWorkflowName = () => {
   const queryClient = useQueryClient();
   const trpc = useTRPC();
@@ -115,7 +79,7 @@ export const useUpdateWorkflowName = () => {
     trpc.workflow.updateName.mutationOptions({
       onSuccess: (data) => {
         toast.success(`Workflow "${data.name}" updated`);
-        queryClient.invalidateQueries(trpc.workflow.getMany._def);
+        queryClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
         queryClient.invalidateQueries(trpc.workflow.getOne.queryOptions({ id: data.id }));
       },
       onError: (error) => {
@@ -124,3 +88,43 @@ export const useUpdateWorkflowName = () => {
     })
   );
 };
+
+
+// export const useUpdateWorkflow= () => {
+//   const queryClient = useQueryClient();
+//   const trpc = useTRPC();
+
+//   return useMutation(
+//     trpc.workflow.update.mutationOptions({
+//       onSuccess: (data) => {
+//         toast.success(`Workflow "${data.name}" saved`);
+//         queryClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
+//         queryClient.invalidateQueries(trpc.workflow.getOne.queryOptions({ id: data.id }));
+//       },
+//       onError: (error) => {
+//         toast.error(`Failed to save workflow: ${error.message}`);
+//       },
+//     })
+//   );
+// };
+
+
+
+export const useUpdateWorkflow = () => {
+  const queryClient = useQueryClient();
+  const trpc = useTRPC();
+
+  return useMutation(
+    trpc.workflow.update.mutationOptions({
+      onSuccess: (data) => {
+        toast.success(`Workflow "${data.name}" saved`);
+        queryClient.invalidateQueries(trpc.workflow.getMany.queryOptions({}));
+        queryClient.invalidateQueries(trpc.workflow.getOne.queryOptions({ id: data.id }));
+      },
+      onError: (error) => {
+        toast.error(`Failed to save workflow: ${error.message}`);
+      },
+    })
+  );
+};
+

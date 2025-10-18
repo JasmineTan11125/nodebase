@@ -4,6 +4,7 @@ import "./globals.css";
 import { TRPCReactProvider } from "@/trpc/client";
 import { Toaster } from "@/components/ui/sonner";
 import {NuqsAdapter} from 'nuqs/adapters/next/app'
+import { Provider } from "jotai";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -31,10 +32,11 @@ export default function RootLayout({
       >
         <TRPCReactProvider>
           <NuqsAdapter>
-
+            <Provider>
           {children}
-          </NuqsAdapter>
           <Toaster/>
+            </Provider>
+          </NuqsAdapter>
         </TRPCReactProvider>
       </body>
     </html>
