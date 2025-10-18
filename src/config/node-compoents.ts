@@ -1,12 +1,14 @@
 import { InitialNode } from "@/components/initialNode";
+import { HttpRequestNode } from "@/features/executions/compoents/http-request/node";
+import { ManualTriggerNode } from "@/features/triggers/components/manual-trigger/node";
 import { NodeType } from "@/generated/prisma"
 import type { NodeTypes } from "@xyflow/react"
 
 export const nodeCompoents ={
     [NodeType.INITIAL] : InitialNode,
+    [NodeType.HTTP_REQUEST] :HttpRequestNode,
+    [NodeType.MANUAL_TRIGGER] : ManualTriggerNode,
 
 }as const satisfies NodeTypes;
-
-
 
 export type RegisteredNodeType = keyof typeof nodeCompoents;
