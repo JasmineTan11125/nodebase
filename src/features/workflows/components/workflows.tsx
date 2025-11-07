@@ -163,7 +163,7 @@ export const WorkflowsEmpty = () => {
 
 export const WorkflowItem = ({ data }: { data: Workflow }) => {
 
-  const removeWorkflow= usearemoveWorkflow()
+  const removeWorkflow= useRemoveWorkflow()
 
   const handleRemove =() =>{
     removeWorkflow.mutate({id: data.id})
