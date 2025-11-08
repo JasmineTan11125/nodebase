@@ -1,7 +1,7 @@
 "use client"
 
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import {
     ReactFlow, applyNodeChanges, applyEdgeChanges, addEdge,
     type Node,
@@ -22,6 +22,8 @@ import { nodeCompoents } from '@/config/node-compoents';
 import { AddNodeButton } from './add-node-button';
 import { useSetAtom } from 'jotai';
 import { editorAtom } from '../store/atom';
+import { NodeType } from '@/generated/prisma';
+import { ExecuteWorkflowButton } from './excute-workflow-button';
 
 
 
@@ -61,6 +63,12 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
         (params: Connection) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
         [],
     );
+
+const hansManualTrigger = useMemo(() =>{
+    return nodes.some((node) => node.type === NodeType.MANUAL_TRIGGER);
+
+},[nodes])
+
     return (
 
         <div className='size-full'>
@@ -85,6 +93,12 @@ export const Editor = ({ workflowId }: { workflowId: string }) => {
                 <Panel position='top-right'>
                     <AddNodeButton />
                 </Panel>
+                {
+                    hansManualTrigger && (
+                    <Panel position='bottom-center'>
+                    <ExecuteWorkflowButton workflowId={workflowId} />
+                </Panel>)
+                }
             </ReactFlow>
         </div>
 

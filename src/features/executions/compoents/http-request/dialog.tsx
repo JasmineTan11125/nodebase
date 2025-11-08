@@ -227,37 +227,34 @@ import { useEffect } from "react";
 
 // ✅ Schema definition
 export const formSchema = z.object({
-  endPoint: z.string().url({ message: "Please enter a valid URL" }),
+  endpoint: z.string().url({ message: "Please enter a valid URL" }),
   method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]),
   body: z.string().optional(),
 });
 
-export type FormType = z.infer<typeof formSchema>;
+
+export type HttpRequestFormValues = z.infer<typeof formSchema>;
 
 export interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (value: z.infer<typeof formSchema>) => void;
-  defaultEndPoint?: string;
-  defaultMethod?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-  defaultBody?: string;
+ defaultValues? :Partial<HttpRequestFormValues>
 }
 
 export const HttpRequestDialog = ({
   open,
   onOpenChange,
   onSubmit,
-  defaultEndPoint,
-  defaultMethod,
-  defaultBody,
+ defaultValues ={}
 }: Props) => {
   // ✅ Ensure no undefined values
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      endPoint: defaultEndPoint ?? "",
-      method: defaultMethod ?? "GET",
-      body: defaultBody ?? "",
+      endpoint: defaultValues.endpoint ?? "",
+      method: defaultValues.method ?? "GET",
+      body: defaultValues.body ?? "",
     },
   });
 
@@ -265,12 +262,12 @@ export const HttpRequestDialog = ({
   useEffect(() => {
     if (open) {
       form.reset({
-        endPoint: defaultEndPoint ?? "",
-        method: defaultMethod ?? "GET",
-        body: defaultBody ?? "",
+        endpoint: defaultValues.endpoint?? "",
+        method: defaultValues.method ?? "GET",
+        body:defaultValues.body ?? "",
       });
     }
-  }, [open, defaultEndPoint, defaultMethod, defaultBody, form]);
+  }, [open, defaultValues, form]);
 
   const watchMethod = form.watch("method");
   const showBodyField = ["POST", "PUT", "PATCH"].includes(watchMethod);
@@ -322,7 +319,7 @@ export const HttpRequestDialog = ({
             {/* Endpoint Field */}
             <FormField
               control={form.control}
-              name="endPoint"
+              name="endpoint"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Endpoint URL</FormLabel>

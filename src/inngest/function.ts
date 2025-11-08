@@ -1,39 +1,58 @@
-import prisma from "@/lib/database";
+
+import { NonRetriableError } from "inngest";
 import { inngest } from "./client";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
-import { generateText } from "ai";
-import * as Sentry from "@sentry/nextjs";
+import prisma from "@/lib/database";
+import { topologicalSort } from "./utils";
+import { NodeType } from "@/generated/prisma";
+import { getExecutor } from "@/features/executions/lib/executor-registory";
 
-const google = createGoogleGenerativeAI();
 
-export const execute = inngest.createFunction(
-  { id: "execute-ai" }, // typo fixed
-  { event: "execute/ai" },
+
+
+export const executeWorkflow = inngest.createFunction(
+  { id: "execute-workflow" },
+  { event: "workflows/execute.workflow" },
   async ({ event, step }) => {
-    await step.sleep("pretend", "5s");
+    const workflowId = event.data.workflowId;
 
-    Sentry.logger.info("User triggered test log", {
-      log_source: "sentry_test",
-    });
+    if(!workflowId){
+      throw new NonRetriableError('Workflow Id is missing')
+    }
+     
 
-    console.warn("something went wrong");
-    console.error("This is an error i want to track");
-
-    const result = await step.ai.wrap("gemini-generate-text", async () => {
-      const { text } = await generateText({
-        model: google("gemini-2.5-flash"),
-        system: "You are a helpful assistant.",
-        prompt: "What is 2 + 2?",
-        experimental_telemetry: {
-          isEnabled: true,
-          recordInputs: true,
-          recordOutputs: true,
+    const sortedNodes = await step.run("prepare-workflow", async() =>{
+      const workflow = await prisma.workflow.findUniqueOrThrow({
+        where:{
+          id: workflowId
         },
-      });
+        include:{
+          nodes:true,
+          connections: true,
+        }
+      })
 
-      return text;
-    });
+     return topologicalSort( workflow.nodes, workflow.connections);
+    })
 
-    return { result };
+
+    //Initalize the context with any initial saata form the trigger
+    let context = event.data.initialData ||{}
+
+
+    for(const node of sortedNodes){
+      const executor = 
+      getExecutor(node.type as NodeType) 
+      context = await executor({
+        data: node.data as Record<string,unknown>,
+        nodeId: node.id,
+        context,
+        step
+      })
+    }  
+
+    return {
+      workflowId,
+      result: context,
+    }
   }
 );
