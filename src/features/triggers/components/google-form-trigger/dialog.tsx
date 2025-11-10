@@ -53,7 +53,7 @@ export const GoogleFormTriggerDialog = ({
                         Google Form Trigger Configuration
                     </DialogTitle>
                     <DialogDescription>
-                        Configure settings for the google trigger node
+                        use thos webhook URL in your Google Form's Apps Script to trigge this workflow when a form is submitted.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4">
