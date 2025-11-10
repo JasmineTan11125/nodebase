@@ -7,6 +7,7 @@ import { NodeType } from "@/generated/prisma";
 import { getExecutor } from "@/features/executions/lib/executor-registory";
 import { httpRequestChannel } from "./channels/http-request";
 import { manualTriggerChannel } from "./channels/manual-trigger";
+import { googleFormTriggerChannel } from "./channels/google-form-trigger";
 
 
 
@@ -19,7 +20,8 @@ export const executeWorkflow = inngest.createFunction(
   { event: "workflows/execute.workflow",
     channels:[
       httpRequestChannel(),
-      manualTriggerChannel()
+      manualTriggerChannel(),
+      googleFormTriggerChannel()
     ]
    },
   async ({ event, step ,publish}) => {
@@ -46,7 +48,7 @@ export const executeWorkflow = inngest.createFunction(
 
 
     //Initalize the context with any initial saata form the trigger
-    let context = event.data.initialData ||{}
+    let context = event.data.initialData ||{};
 
 
     for(const node of sortedNodes){
