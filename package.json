@@ -13,7 +13,9 @@
     "dev:all": "mprocs"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.43",
     "@ai-sdk/google": "^2.0.23",
+    "@ai-sdk/openai": "^2.0.64",
     "@hookform/resolvers": "^5.2.2",
     "@inngest/realtime": "^0.4.4",
     "@paralleldrive/cuid2": "^2.2.2",

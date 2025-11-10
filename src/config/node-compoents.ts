@@ -1,5 +1,8 @@
 import { InitialNode } from "@/components/initialNode";
+import { AnthropicNode } from "@/features/executions/compoents/anthropic/node";
+import { GeminiNode } from "@/features/executions/compoents/gemini/node";
 import { HttpRequestNode } from "@/features/executions/compoents/http-request/node";
+import { OpenAINode } from "@/features/executions/compoents/openai/node";
 import { GoogleFormTrigger } from "@/features/triggers/components/google-form-trigger/node";
 import { ManualTriggerNode } from "@/features/triggers/components/manual-trigger/node";
 import { StripeTriggerNode } from "@/features/triggers/components/stripe-trigger/node";
@@ -11,8 +14,10 @@ export const nodeCompoents ={
     [NodeType.HTTP_REQUEST] :HttpRequestNode,
     [NodeType.MANUAL_TRIGGER] : ManualTriggerNode,
     [NodeType.GOOGLE_FORM_TRIGGER]: GoogleFormTrigger,
-    [NodeType.STRIPE_TRIGGER]: StripeTriggerNode
-
+    [NodeType.STRIPE_TRIGGER]: StripeTriggerNode,
+    [NodeType.GEMINI]: GeminiNode,
+    [NodeType.OPENAI]: OpenAINode,
+    [NodeType.ANTHROPIC]:AnthropicNode
 
 }as const satisfies NodeTypes;
 
