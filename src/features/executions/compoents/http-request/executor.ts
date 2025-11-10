@@ -10,9 +10,9 @@ Handlebars.registerHelper('json', (context) => {
 })
 
 type HttpRequestData = {
-  variableName: string
-  endpoint: string
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+  variableName?: string
+  endpoint?: string
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: string
 }
 
@@ -30,7 +30,12 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
     }),
   )
 
-  // --- Validation ---
+  
+  try {
+    const result = await step.run('http-request', async () => {
+
+
+      // --- Validation ---
   if (!data.endpoint) {
     await publish(
       httpRequestChannel().status({ nodeId, status: 'error' }),
@@ -56,10 +61,10 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
     )
   }
 
-  try {
-    const result = await step.run('http-request', async () => {
       const endpoint = Handlebars.compile(data.endpoint)(context)
       const method = data.method
+
+
       const options: KyOptions = { method }
 
       if (['POST', 'PUT', 'PATCH'].includes(method)) {
@@ -92,6 +97,8 @@ export const httpRequestExecutor: NodeExecutor<HttpRequestData> = async ({
           data: responseData,
         },
       }
+
+      const variableName = data.variableName
 
       return {
         ...context,
