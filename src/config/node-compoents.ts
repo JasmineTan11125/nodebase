@@ -1,8 +1,8 @@
 import { InitialNode } from "@/components/initialNode";
-import { AnthropicNode } from "@/features/executions/compoents/anthropic/node";
-import { GeminiNode } from "@/features/executions/compoents/gemini/node";
-import { HttpRequestNode } from "@/features/executions/compoents/http-request/node";
-import { OpenAINode } from "@/features/executions/compoents/openai/node";
+import { AnthropicNode } from "@/features/executions/components/anthropic/node";
+import { GeminiNode } from "@/features/executions/components/gemini/node";
+import { HttpRequestNode } from "@/features/executions/components/http-request/node";
+import { OpenAINode } from "@/features/executions/components/openai/node";
 import { GoogleFormTrigger } from "@/features/triggers/components/google-form-trigger/node";
 import { ManualTriggerNode } from "@/features/triggers/components/manual-trigger/node";
 import { StripeTriggerNode } from "@/features/triggers/components/stripe-trigger/node";

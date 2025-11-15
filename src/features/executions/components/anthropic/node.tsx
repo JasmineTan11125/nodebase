@@ -3,39 +3,40 @@
 import { useReactFlow, type Node, type NodeProps } from "@xyflow/react";
 
 import { memo, useState } from "react";
-import { BaseExecutionNode } from "@/features/executions/compoents/base-execution-node";
-import { GeminiFormValues, GeminiDialog,  } from "./dialog";
+import { BaseExecutionNode } from "@/features/executions/components/base-execution-node";
+import {  anthropciFormValues, AnthropicDialog,  } from "./dialog";
 import { useNodeStatus } from "../../hooks/use-node-stauts";
 
-import { fetchGeminiRealtimeToken } from "./actions";
-import { GEMINI_CHANNEL_NAME } from "@/inngest/channels/gemini";
+import { fetchANthropicRealtimeToken } from "./actions";
+
+import { ANTHROPIC_CHANNEL_NAME } from "@/inngest/channels/anthropic";
 
 
-type GeminiNodeData = {
+type AnthropicNodeData = {
  variableName?: string;
-
+  credentialId?: string
  systemPrompt?: string;
  userPrompt?: string;
 
 };
 
-type GeminiNodeType = Node<GeminiNodeData>;
+type AnthropicNodeType = Node<AnthropicNodeData>;
 
-export const GeminiNode = memo((props: NodeProps<GeminiNodeType>) => {
+export const AnthropicNode = memo((props: NodeProps<AnthropicNodeType>) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const { setNodes } = useReactFlow();
 
  const nodeStatus = useNodeStatus({
   nodeId: props.id,
-  channel: GEMINI_CHANNEL_NAME,
+  channel: ANTHROPIC_CHANNEL_NAME,
   topic: 'status',
-  refreshToken: fetchGeminiRealtimeToken
+  refreshToken: fetchANthropicRealtimeToken
 })
 
 
   const handleOpenSettings = () => setDialogOpen(true);
 
-  const handleSubmit = (values: GeminiFormValues) => {
+  const handleSubmit = (values: anthropciFormValues) => {
     setNodes((nodes) =>
       nodes.map((node) => {
         if (node.id === props.id) {
@@ -55,13 +56,13 @@ export const GeminiNode = memo((props: NodeProps<GeminiNodeType>) => {
 
 const nodeData = props.data;
 const description = nodeData?.userPrompt
-  ? `gemini-2.0-flash: ${nodeData.userPrompt.slice(0,50)}...`
+  ? `claude-3-5-haiku-20241022: ${nodeData.userPrompt.slice(0,50)}...`
   : "Not configured";
 
 
   return (
     <>
-    <GeminiDialog
+    <AnthropicDialog
   open={dialogOpen}
   onOpenChange={setDialogOpen}
   onSubmit={handleSubmit}
@@ -74,8 +75,8 @@ const description = nodeData?.userPrompt
         {...props}
         id={props.id}
 
-        icon='/logos/gemini.svg'
-        name="GEMINI Request"
+        icon='/logos/anthropic.svg'
+        name="Anthropic Request"
         status={nodeStatus}
         description={description}
         onSettings={handleOpenSettings}
@@ -85,4 +86,4 @@ const description = nodeData?.userPrompt
   );
 });
 
-GeminiNode.displayName = "GeminiNode";
+AnthropicNode.displayName = "Anthropic";

@@ -3,7 +3,7 @@
 import { useReactFlow, type Node, type NodeProps } from "@xyflow/react";
 
 import { memo, useState } from "react";
-import { BaseExecutionNode } from "@/features/executions/compoents/base-execution-node";
+import { BaseExecutionNode } from "@/features/executions/components/base-execution-node";
 import { OpenAIDialog, OpenAIFormValues,  } from "./dialog";
 import { useNodeStatus } from "../../hooks/use-node-stauts";
 
@@ -12,8 +12,8 @@ import { OPENAI_CHANNEL_NAME } from "@/inngest/channels/openAI";
 
 
 type OPenAINodeData = {
- variableName?: string;
-
+  variableName?: string;
+  credentialId?: string
  systemPrompt?: string;
  userPrompt?: string;
 

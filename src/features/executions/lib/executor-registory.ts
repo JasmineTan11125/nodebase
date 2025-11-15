@@ -1,12 +1,12 @@
 import { NodeType } from "@/generated/prisma";
 import { NodeExecutor } from "../type";
 import { manualTriggerExecutor } from "@/features/triggers/components/manual-trigger/executor";
-import { httpRequestExecutor } from "../compoents/http-request/executor";
+import { httpRequestExecutor } from "../components/http-request/executor";
 import { googleFormTriggerExecutor } from "@/features/triggers/components/google-form-trigger/executor";
 import { stripeTriggerExecutor } from "@/features/triggers/components/stripe-trigger/executor";
-import { GeminiExecuter } from "../compoents/gemini/executor";
-import { OpenAIExecuter } from "../compoents/openai/executor";
-import { anthropicExecuter } from "../compoents/anthropic/executor";
+import { GeminiExecuter } from "../components/gemini/executor";
+import { OpenAIExecuter } from "../components/openai/executor";
+import { anthropicExecuter } from "../components/anthropic/executor";
 
 export const executorRegistry : Record<NodeType,NodeExecutor> ={
     [NodeType.MANUAL_TRIGGER]:manualTriggerExecutor,
