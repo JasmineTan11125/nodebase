@@ -25,6 +25,10 @@ import { z } from "zod";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Image from "next/image";
+import { useCredentailsByType } from "@/features/credentials/hooks/use-credentials";
+import { CredentialType } from "@/generated/prisma";
 
 
  
@@ -38,7 +42,7 @@ export const formSchema = z.object({
       message:
         "Variable name must start with a letter or underscore and contain only letters,numbers and underscores",
     }),
-
+ credentialId:z.string().min(1,"Credential is required") ,
   systemPrompt: z.string().optional(),
   userPrompt: z.string().min(1, "User Prompt Required"),
 });
@@ -58,12 +62,18 @@ export const OpenAIDialog = ({
   onSubmit,
   defaultValues = {},
 }: Props) => {
+
+  
+      const {
+        data: credentials, isLoading: isLoadingCrdentials
+      } = useCredentailsByType( CredentialType.OPENAI)
+  
   // ✅ Ensure no undefined values
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       variableName: defaultValues.variableName || "",
- 
+  credentialId:defaultValues.credentialId || "",
       systemPrompt: defaultValues.systemPrompt || "",
       userPrompt: defaultValues.userPrompt || "",
     },
@@ -74,7 +84,7 @@ export const OpenAIDialog = ({
     if (open) {
       form.reset({
         variableName: defaultValues.variableName || "",
-
+ credentialId:defaultValues.credentialId || "",
         systemPrompt: defaultValues.systemPrompt || "",
         userPrompt: defaultValues.userPrompt || "",
       });
@@ -125,6 +135,44 @@ export const OpenAIDialog = ({
                 </FormItem>
               )}
             />
+                                  <FormField
+  control={form.control}
+  name="credentialId"
+  render={({ field }) => (
+    <FormItem>
+      <FormLabel>OpenAI Credential</FormLabel>
+      <Select
+        onValueChange={field.onChange}
+        value={field.value}          // ✅ required
+        disabled={isLoadingCrdentials || !credentials?.length}
+      >
+        <FormControl>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select a credential" />
+          </SelectTrigger>
+        </FormControl>
+
+        <SelectContent>
+          {credentials?.map((option) => (
+            <SelectItem key={option.id} value={option.id}>
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/logos/openai.svg"
+                  alt="Gemini"
+                  width={16}
+                  height={16}
+                />
+                {option.name}
+              </div>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <FormMessage />
+    </FormItem>
+  )}
+/>
 
             <FormField
               control={form.control}
@@ -148,6 +196,9 @@ export const OpenAIDialog = ({
                 </FormItem>
               )}
             />
+
+
+
             <FormField
               control={form.control}
               name="userPrompt"

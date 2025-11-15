@@ -6,6 +6,7 @@ import {generateText} from 'ai'
 import { NonRetriableError } from 'inngest'
 
 import { anthropicChannel } from '@/inngest/channels/anthropic'
+import prisma from '@/lib/database'
 
 Handlebars.registerHelper('json', (context) => {
   const jsonString = JSON.stringify(context, null, 2)
@@ -15,6 +16,7 @@ Handlebars.registerHelper('json', (context) => {
 
 type anthropicData = {
   variableName?: string
+  credentialId?: string
   systemPrompt?: string
   userPrompt?: string
 }
@@ -33,13 +35,22 @@ export const anthropicExecuter: NodeExecutor<anthropicData> = async ({
     }),
   )
 if(!data.variableName){
-  await publish(
+  await publish( 
   anthropicChannel().status({
     nodeId, status:'error'
   }))
 
   throw new NonRetriableError('Anthropic node: variable name is missing')
 }
+ if(!data.credentialId){
+   await publish(
+     anthropicChannel().status({
+       nodeId,
+       status: 'error',
+     })
+   )
+   throw new NonRetriableError('Anthropic node: Credential is required')
+ }
  
   if(!data.userPrompt){
   await publish(anthropicChannel().status({
@@ -53,7 +64,7 @@ if(!data.variableName){
 
 
 
-//TODO: crediatial Missing
+
 
   const systemPrompt = data.systemPrompt ?
   Handlebars.compile(data.systemPrompt)(context)
@@ -63,13 +74,21 @@ if(!data.variableName){
   const userPrompt = Handlebars.compile(data.userPrompt)(context)
 
 
-  //Todo: fetch credential that user 
-  
-  const credentialValue = process.env.ANTHROPIC_API_KEY!;
 
+const credential = await step.run('get-credential',() =>{
+  return prisma.credential.findUnique({
+    where:{
+      id:data.credentialId
+    }
+  })
+})
+
+if(!credential){
+  throw new NonRetriableError('Anthropic Credential not found')
+}
 
   const anthropic = createAnthropic({
-    apiKey:credentialValue
+    apiKey:credential.value
   })
 
 

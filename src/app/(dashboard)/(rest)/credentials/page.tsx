@@ -1,14 +1,33 @@
+import { CredentialsList,CredentialsContainer, CredentialsError, CredentialsLoading } from "@/features/credentials/compoents/credentials";
+import { CredentialssParamsLoader } from "@/features/credentials/server/params-loader";
+import { prefetchCredentials } from "@/features/credentials/server/prefetch";
 import { requireAuth } from "@/lib/auth.utils";
+import { HydrateClient } from "@/trpc/server";
+import { SearchParams } from "nuqs";
+import { Suspense } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 
-const Page = async()  =>{
+type Props = {
+  searchParams: Promise<SearchParams>;
+};
 
-await requireAuth()
-    return(
-        <p>
-                credentials
-        </p>
-    )
-}
+const Page = async ({ searchParams }: Props) => {
+  await requireAuth();
 
+  const params = await CredentialssParamsLoader(searchParams);
+  prefetchCredentials(params);
+
+  return (
+    <CredentialsContainer>
+    <HydrateClient>
+      <ErrorBoundary fallback={<CredentialsError/>}>
+        <Suspense fallback={<CredentialsLoading/>}>
+          <CredentialsList />
+        </Suspense>
+      </ErrorBoundary>
+    </HydrateClient>
+    </CredentialsContainer>
+  );
+};
 
 export default Page;

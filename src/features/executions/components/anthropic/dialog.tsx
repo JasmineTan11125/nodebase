@@ -25,6 +25,11 @@ import { z } from "zod";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { Select,SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+
+import Image from "next/image";
+import { useCredentailsByType } from "@/features/credentials/hooks/use-credentials";
+import { CredentialType } from "@/generated/prisma";
 
 
  
@@ -38,32 +43,39 @@ export const formSchema = z.object({
       message:
         "Variable name must start with a letter or underscore and contain only letters,numbers and underscores",
     }),
-
+  credentialId:z.string().min(1,"Credential is required") ,
   systemPrompt: z.string().optional(),
   userPrompt: z.string().min(1, "User Prompt Required"),
 });
 
-export type GeminiFormValues = z.infer<typeof formSchema>;
+export type anthropciFormValues = z.infer<typeof formSchema>;
 
 export interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSubmit: (value: z.infer<typeof formSchema>) => void;
-  defaultValues?: Partial<GeminiFormValues>;
+  defaultValues?: Partial<anthropciFormValues>;
 }
 
-export const GeminiDialog = ({
+export const AnthropicDialog = ({
   open,
   onOpenChange,
   onSubmit,
   defaultValues = {},
 }: Props) => {
+
+  
+   const {
+      data: credentials, isLoading: isLoadingCrdentials
+    } = useCredentailsByType( CredentialType.ANTHROPIC)
+  
+  
   // ✅ Ensure no undefined values
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       variableName: defaultValues.variableName || "",
- 
+  credentialId:defaultValues.credentialId || "",
       systemPrompt: defaultValues.systemPrompt || "",
       userPrompt: defaultValues.userPrompt || "",
     },
@@ -74,14 +86,14 @@ export const GeminiDialog = ({
     if (open) {
       form.reset({
         variableName: defaultValues.variableName || "",
-
+ credentialId:defaultValues.credentialId || "",
         systemPrompt: defaultValues.systemPrompt || "",
         userPrompt: defaultValues.userPrompt || "",
       });
     }
   }, [open, defaultValues, form]);
 
-  const watchvariableNName = form.watch("variableName") || "myGemini";
+  const watchvariableNName = form.watch("variableName") || "myAnthropicAPI";
 
   const handleSubmit = (values: z.infer<typeof formSchema>) => {
     onSubmit(values);
@@ -91,7 +103,7 @@ export const GeminiDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Gemini Configurations</DialogTitle>
+          <DialogTitle>Anthropic Configurations</DialogTitle>
           <DialogDescription>
             Configue AI model and prompts for this node
           </DialogDescription>
@@ -126,6 +138,44 @@ export const GeminiDialog = ({
               )}
             />
 
+                      <FormField
+  control={form.control}
+  name="credentialId"
+  render={({ field }) => (
+    <FormItem>
+      <FormLabel>Anthripic Credential</FormLabel>
+      <Select
+        onValueChange={field.onChange}
+        value={field.value}          // ✅ required
+        disabled={isLoadingCrdentials || !credentials?.length}
+      >
+        <FormControl>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select a credential" />
+          </SelectTrigger>
+        </FormControl>
+
+        <SelectContent>
+          {credentials?.map((option) => (
+            <SelectItem key={option.id} value={option.id}>
+              <div className="flex items-center gap-2">
+                <Image
+                  src="/logos/anthropic.svg"
+                  alt="Gemini"
+                  width={16}
+                  height={16}
+                />
+                {option.name}
+              </div>
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+
+      <FormMessage />
+    </FormItem>
+  )}
+/>
             <FormField
               control={form.control}
               name="systemPrompt"
