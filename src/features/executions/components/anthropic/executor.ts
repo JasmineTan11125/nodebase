@@ -24,6 +24,7 @@ type anthropicData = {
 export const anthropicExecuter: NodeExecutor<anthropicData> = async ({
   data,
   nodeId,
+  userId,
   context,
   step,
   publish,
@@ -78,7 +79,8 @@ if(!data.variableName){
 const credential = await step.run('get-credential',() =>{
   return prisma.credential.findUnique({
     where:{
-      id:data.credentialId
+      id:data.credentialId,
+      userId
     }
   })
 })

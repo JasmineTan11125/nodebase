@@ -11,6 +11,8 @@ import { googleFormTriggerChannel } from "./channels/google-form-trigger";
 import { stripeTriggerChannel } from "./channels/stripe-trigger";
 import { geminiChannel } from "./channels/gemini";
 import { openAIChannel } from "./channels/openAI";
+import { anthropicChannel } from "./channels/anthropic";
+import { discordChannel } from "./channels/discord";
 
 
 
@@ -28,6 +30,8 @@ export const executeWorkflow = inngest.createFunction(
       stripeTriggerChannel(),
       geminiChannel(),
       openAIChannel(),
+      anthropicChannel(),
+      discordChannel()
     ]
    },
   async ({ event, step ,publish}) => {
@@ -53,6 +57,20 @@ export const executeWorkflow = inngest.createFunction(
     })
 
 
+    const userId = await step.run('find-user-id',async() =>{
+      const workflow = await prisma.workflow.findUniqueOrThrow({
+        where:{
+          id:workflowId
+        },
+        select:{
+          userId: true
+        }
+      })
+
+
+      return workflow.userId
+    })
+
     //Initalize the context with any initial saata form the trigger
     let context = event.data.initialData ||{};
 
@@ -63,6 +81,7 @@ export const executeWorkflow = inngest.createFunction(
       context = await executor({
         data: node.data as Record<string,unknown>,
         nodeId: node.id,
+        userId,
         context,
         step,
         publish
