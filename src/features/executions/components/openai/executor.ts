@@ -22,7 +22,7 @@ type openaiData = {
 
 export const OpenAIExecuter: NodeExecutor<openaiData> = async ({
   data,
-  nodeId,
+  nodeId,userId,
   context,
   step,
   publish,
@@ -74,7 +74,8 @@ if(!data.variableName){
  const credential = await step.run('get-credential',() =>{
    return prisma.credential.findUnique({
      where:{
-       id:data.credentialId
+       id:data.credentialId,
+       userId
      }
    })
  })

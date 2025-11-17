@@ -7,6 +7,8 @@ import { stripeTriggerExecutor } from "@/features/triggers/components/stripe-tri
 import { GeminiExecuter } from "../components/gemini/executor";
 import { OpenAIExecuter } from "../components/openai/executor";
 import { anthropicExecuter } from "../components/anthropic/executor";
+import { discordExecuter } from "../components/discord/executor";
+import { SlackExecuter } from "../components/slack/executor";
 
 export const executorRegistry : Record<NodeType,NodeExecutor> ={
     [NodeType.MANUAL_TRIGGER]:manualTriggerExecutor,
@@ -16,7 +18,9 @@ export const executorRegistry : Record<NodeType,NodeExecutor> ={
     [NodeType.STRIPE_TRIGGER]:stripeTriggerExecutor,
     [NodeType.GEMINI]: GeminiExecuter,
     [NodeType.ANTHROPIC]: anthropicExecuter, //todo fix later
-    [NodeType.OPENAI]: OpenAIExecuter 
+    [NodeType.OPENAI]: OpenAIExecuter ,
+    [NodeType.DISCORD]: discordExecuter,
+    [NodeType.SLACK]: SlackExecuter
 
 }
 
