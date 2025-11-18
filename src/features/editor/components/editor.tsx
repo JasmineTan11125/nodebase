@@ -22,7 +22,7 @@ import { nodeCompoents } from '@/config/node-compoents';
 import { AddNodeButton } from './add-node-button';
 import { useSetAtom } from 'jotai';
 import { editorAtom } from '../store/atom';
-import { NodeType } from '@prisma/client';
+import { NodeType } from '../../../../prisma/prisma/generated';
 import { ExecuteWorkflowButton } from './excute-workflow-button';
 
 

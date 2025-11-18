@@ -21,7 +21,7 @@ import { useUpgradeModel } from "../hooks/use-upgrade-modal";
 import { useRouter } from "next/navigation";
 import { useWorkflowsParams } from "../hooks/use-workflows-params";
 import { useEntitySearch } from "../hooks/use-entity-search";
-import { Workflow } from "@prisma/client"
+import { Workflow } from "../../../../prisma/prisma/generated"
 import { WorkflowIcon } from "lucide-react";
 
 // ------------------- Workflows Search -------------------

@@ -7,7 +7,7 @@ import {
 } from "@/trpc/init";
 import z from "zod";
 import { PAGINATION } from "@/config/constants";
-import { CredentialType,  } from "@prisma/client"
+import { CredentialType,  } from "../../../../prisma/prisma/generated"
 import { encrypt } from "@/lib/encryption";
 
 export const credentialsRouter = createTRPCRouter({

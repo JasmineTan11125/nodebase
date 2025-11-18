@@ -28,7 +28,7 @@ import { useEffect } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Image from "next/image";
 import { useCredentailsByType } from "@/features/credentials/hooks/use-credentials";
-import { CredentialType } from "@prisma/client"
+import { CredentialType } from "../../../../../prisma/prisma/generated"
 
 
  

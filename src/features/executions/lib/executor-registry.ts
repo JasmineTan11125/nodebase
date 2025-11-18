@@ -9,7 +9,7 @@ import { OpenAIExecuter } from "../components/openai/executor";
 import { anthropicExecuter } from "../components/anthropic/executor";
 import { discordExecuter } from "../components/discord/executor";
 import { SlackExecuter } from "../components/slack/executor";
-import { NodeType } from "@prisma/client";
+import { NodeType } from "../../../../prisma/prisma/generated/client";
 
 export const executorRegistry : Record<NodeType,NodeExecutor> ={
     [NodeType.MANUAL_TRIGGER]:manualTriggerExecutor,

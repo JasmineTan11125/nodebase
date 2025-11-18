@@ -2,7 +2,7 @@ import { NonRetriableError, step } from "inngest";
 import { inngest } from "./client";
 import prisma from "@/lib/db";
 import { topologicalSort } from "./utils";
-import { PrismaClient, ExecutionStatus, NodeType } from "@prisma/client";
+import { ExecutionStatus, NodeType } from "../../prisma/prisma/generated";
 
 import { getExecutor } from "@/features/executions/lib/executor-registry";
 import { httpRequestChannel } from "./channels/http-request";

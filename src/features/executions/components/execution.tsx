@@ -1,6 +1,6 @@
 "use client";
 
-import { ExecutionStatus } from "@prisma/client"
+import { ExecutionStatus } from "../../../../prisma/prisma/generated"
 import {
   CheckCircleIcon,
   XCircleIcon,
