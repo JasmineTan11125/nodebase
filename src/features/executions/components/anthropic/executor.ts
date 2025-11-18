@@ -7,6 +7,7 @@ import { NonRetriableError } from 'inngest'
 
 import { anthropicChannel } from '@/inngest/channels/anthropic'
 import prisma from '@/lib/database'
+import { decrypt } from '@/lib/encryption'
 
 Handlebars.registerHelper('json', (context) => {
   const jsonString = JSON.stringify(context, null, 2)
@@ -90,7 +91,7 @@ if(!credential){
 }
 
   const anthropic = createAnthropic({
-    apiKey:credential.value
+    apiKey:decrypt(credential.value)
   })
 
 

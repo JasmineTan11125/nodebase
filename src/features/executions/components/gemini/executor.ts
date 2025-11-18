@@ -5,6 +5,7 @@ import {generateText} from 'ai'
 import { geminiChannel } from '@/inngest/channels/gemini'
 import { NonRetriableError } from 'inngest'
 import prisma from '@/lib/database'
+import { decrypt } from '@/lib/encryption'
 
 Handlebars.registerHelper('json', (context) => {
   const jsonString = JSON.stringify(context, null, 2)
@@ -83,7 +84,7 @@ if(!credential){
 }
 
   const google = createGoogleGenerativeAI({
-    apiKey:credential.value
+    apiKey: decrypt(credential.value)
   })
 
 
