@@ -99,7 +99,7 @@ export const WorkflowsRouter = createTRPCRouter({
       })
 
       //Transactionn to ensure consistency
-      return await prisma.$transaction(async (tx) =>{
+      return await prisma.$transaction(async (tx:any) =>{
         //Delete existing nodes and connections (Casecade deletes connections)
         await tx.node.deleteMany({
           where:{
@@ -171,7 +171,7 @@ export const WorkflowsRouter = createTRPCRouter({
         },
       });
 
-    const nodes: Node[] = workflow.nodes.map((node) => ({
+    const nodes: Node[] = workflow.nodes.map((node:any) => ({
   id: node.id,
   type: node.type,
   position: node.position as { x: number; y: number },
@@ -180,7 +180,7 @@ export const WorkflowsRouter = createTRPCRouter({
 
 
       // Transform server connections → React Flow edges
-      const edges: Edge[] = workflow.connections.map((connection) => ({
+      const edges: Edge[] = workflow.connections.map((connection:any) => ({
         id: connection.id,
         source: connection.fromNodeId,
         target: connection.toNodeId,
