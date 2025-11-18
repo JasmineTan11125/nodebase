@@ -1,9 +1,9 @@
-
 import { NonRetriableError, step } from "inngest";
 import { inngest } from "./client";
-import prisma from "@/lib/database";
+import prisma from "@/lib/db";
 import { topologicalSort } from "./utils";
 import { ExecutionStatus, NodeType } from "@/generated/prisma";
+
 import { getExecutor } from "@/features/executions/lib/executor-registry";
 import { httpRequestChannel } from "./channels/http-request";
 import { manualTriggerChannel } from "./channels/manual-trigger";
@@ -13,7 +13,6 @@ import { geminiChannel } from "./channels/gemini";
 import { openAIChannel } from "./channels/openAI";
 import { anthropicChannel } from "./channels/anthropic";
 import { discordChannel } from "./channels/discord";
-
 
 
 

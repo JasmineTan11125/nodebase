@@ -1,5 +1,5 @@
 import { generateSlug } from "random-word-slugs";
-import prisma from "@/lib/database";
+import prisma from "@/lib/db";
 import type { Node, Edge } from "@xyflow/react";
 import {
   createTRPCRouter,
@@ -8,7 +8,7 @@ import {
 } from "@/trpc/init";
 import z from "zod";
 import { PAGINATION } from "@/config/constants";
-import { NodeType } from "@/generated/prisma";
+import { NodeType } from "@prisma/client";
 import { inngest } from "@/inngest/client";
 import { sendWorkflowExecution } from "@/inngest/utils";
 

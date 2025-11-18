@@ -1,5 +1,5 @@
 import { generateSlug } from "random-word-slugs";
-import prisma from "@/lib/database";
+import prisma from "@/lib/db";
 import {
   createTRPCRouter,
   premiumProcedure,
@@ -7,7 +7,7 @@ import {
 } from "@/trpc/init";
 import z from "zod";
 import { PAGINATION } from "@/config/constants";
-import { CredentialType,  } from "@/generated/prisma";
+import { CredentialType,  } from "@prisma/client";
 import { encrypt } from "@/lib/encryption";
 
 export const credentialsRouter = createTRPCRouter({

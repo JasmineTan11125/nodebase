@@ -4,7 +4,7 @@ import Handlebars from 'handlebars'
 import {generateText} from 'ai'
 import { geminiChannel } from '@/inngest/channels/gemini'
 import { NonRetriableError } from 'inngest'
-import prisma from '@/lib/database'
+import prisma from '@/lib/db'
 import { decrypt } from '@/lib/encryption'
 
 Handlebars.registerHelper('json', (context) => {

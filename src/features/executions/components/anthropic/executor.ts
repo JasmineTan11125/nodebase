@@ -6,7 +6,7 @@ import {generateText} from 'ai'
 import { NonRetriableError } from 'inngest'
 
 import { anthropicChannel } from '@/inngest/channels/anthropic'
-import prisma from '@/lib/database'
+import prisma from '@/lib/db'
 import { decrypt } from '@/lib/encryption'
 
 Handlebars.registerHelper('json', (context) => {
