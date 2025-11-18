@@ -6,6 +6,7 @@ import {generateText} from 'ai'
 import { NonRetriableError } from 'inngest'
 import { openAIChannel } from '@/inngest/channels/openAI'
 import prisma from '@/lib/database'
+import { decrypt } from '@/lib/encryption'
 
 Handlebars.registerHelper('json', (context) => {
   const jsonString = JSON.stringify(context, null, 2)
@@ -85,7 +86,7 @@ if(!data.variableName){
  }
 
   const openAI = createOpenAI({
-    apiKey:credential.value
+    apiKey:decrypt(credential.value)
   })
 
 
