@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useCredentialsParams } from "./use-credentials-params";
-import { CredentialType } from "@/generated/prisma;
+import { CredentialType } from "@prisma/client"
 
 /* 
 Hook to fetch all credentials using suspense
@@ -24,7 +24,7 @@ Hook to create a new credentials
  */
 
 export const useCreateCredential= () => {
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
   const trpc = useTRPC();
 
 

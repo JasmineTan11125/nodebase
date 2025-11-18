@@ -99,6 +99,7 @@
     "@types/toposort": "^2.0.7",
     "dotenv-cli": "^11.0.0",
     "inngest": "^3.45.1",
+    "inngest-cli": "^1.13.7",
     "mprocs": "^0.7.3",
     "patch-package": "^8.0.1",
     "postinstall-postinstall": "^2.1.0",
