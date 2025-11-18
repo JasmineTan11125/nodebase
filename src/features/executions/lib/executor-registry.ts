@@ -1,4 +1,4 @@
-import { NodeType } from "@prisma/client";
+
 import { NodeExecutor } from "../type";
 import { manualTriggerExecutor } from "@/features/triggers/components/manual-trigger/executor";
 import { httpRequestExecutor } from "../components/http-request/executor";
@@ -9,6 +9,7 @@ import { OpenAIExecuter } from "../components/openai/executor";
 import { anthropicExecuter } from "../components/anthropic/executor";
 import { discordExecuter } from "../components/discord/executor";
 import { SlackExecuter } from "../components/slack/executor";
+import { NodeType } from "@prisma/client";
 
 export const executorRegistry : Record<NodeType,NodeExecutor> ={
     [NodeType.MANUAL_TRIGGER]:manualTriggerExecutor,

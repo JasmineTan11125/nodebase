@@ -17,7 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { NodeType } from "@prisma/client"
+import { NodeType } from "../../prisma/prisma/generated/client"
 import { Separator } from "./ui/separator"
 
 export type NodeTypeOptions = {
