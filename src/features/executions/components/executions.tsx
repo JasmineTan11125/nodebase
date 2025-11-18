@@ -18,7 +18,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useExecutionsParams } from "../hooks/use-executions-params";
 
-import { Execution, ExecutionStatus } from "@prisma/client";
+import { Execution, ExecutionStatus } from "@/generated/prisma;
 
 
 import { CheckCircleIcon, ClockIcon, Loader2Icon, XCircleIcon } from "lucide-react";
