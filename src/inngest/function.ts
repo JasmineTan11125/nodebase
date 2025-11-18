@@ -4,7 +4,7 @@ import { inngest } from "./client";
 import prisma from "@/lib/database";
 import { topologicalSort } from "./utils";
 import { ExecutionStatus, NodeType } from "@/generated/prisma";
-import { getExecutor } from "@/features/executions/lib/executor-registory";
+import { getExecutor } from "@/features/executions/lib/executor-registry";
 import { httpRequestChannel } from "./channels/http-request";
 import { manualTriggerChannel } from "./channels/manual-trigger";
 import { googleFormTriggerChannel } from "./channels/google-form-trigger";
