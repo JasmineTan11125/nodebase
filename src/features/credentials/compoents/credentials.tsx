@@ -20,8 +20,8 @@ import {
 import { useRouter } from "next/navigation";
 import { useCredentialsParams } from "../hooks/use-credentials-params";
 
-import type { Credential } from "@prisma/client"
-import { CredentialType } from "@prisma/client"
+import type { Credential } from "../../../../prisma/prisma/generated"
+import { CredentialType } from "../../../../prisma/prisma/generated"
 
 
 import Image from "next/image";
